@@ -2466,19 +2466,19 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2023-08-09",
+      "scan_cursor_date": "2023-09-28",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2023-08-08"
+      "verified_through": "2023-09-27"
     },
     "KRM08053241": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2023-06-20",
+      "scan_cursor_date": "2023-08-09",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2023-06-19"
+      "verified_through": "2023-08-08"
     },
     "KRM120311": {
       "earliest_effect_date": "2021-01-01T13:30:50Z",
@@ -2727,10 +2727,10 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2021-07-20",
+      "scan_cursor_date": "2021-09-08",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2021-07-19"
+      "verified_through": "2021-09-07"
     },
     "TIO012302": {
       "earliest_effect_date": "2024-10-11T07:37:59Z",
@@ -2745,19 +2745,19 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2021-05-31",
+      "scan_cursor_date": "2021-07-20",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2021-05-30"
+      "verified_through": "2021-07-19"
     },
     "TIO01K005": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2021-03-10T20:14:50Z",
+      "earliest_observed_date": "2021-03-10",
       "last_error": null,
-      "scan_cursor_date": "2021-02-20",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2021-02-19"
+      "verified_through": "2021-03-10"
     },
     "TIO01K103": {
       "earliest_effect_date": "2021-03-10T20:14:50Z",
@@ -2769,22 +2769,22 @@
       "verified_through": "2021-03-10"
     },
     "TIO01K603": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2021-03-10T20:14:50Z",
+      "earliest_observed_date": "2021-03-10",
       "last_error": null,
-      "scan_cursor_date": "2021-02-20",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2021-02-19"
+      "verified_through": "2021-03-10"
     },
     "TIO01M301": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2021-03-29T21:21:09Z",
+      "earliest_observed_date": "2021-03-29",
       "last_error": null,
-      "scan_cursor_date": "2021-02-20",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2021-02-19"
+      "verified_through": "2021-03-29"
     },
     "TIO021342": {
       "earliest_effect_date": "2021-02-02T09:07:12Z",
@@ -2812,6 +2812,33 @@
       "status": "complete",
       "verified_from": "2021-01-01",
       "verified_through": "2021-02-02"
+    },
+    "TIO10232349": {
+      "earliest_effect_date": null,
+      "earliest_observed_date": null,
+      "last_error": null,
+      "scan_cursor_date": "2021-02-20",
+      "status": "in_progress",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-02-19"
+    },
+    "TIO1023900": {
+      "earliest_effect_date": null,
+      "earliest_observed_date": null,
+      "last_error": null,
+      "scan_cursor_date": "2021-02-20",
+      "status": "in_progress",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-02-19"
+    },
+    "VME/TIO/VLK014141": {
+      "earliest_effect_date": "2021-01-19T08:08:34Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
     },
     "VME/TIO011111": {
       "earliest_effect_date": "2021-10-28T15:34:27Z",
