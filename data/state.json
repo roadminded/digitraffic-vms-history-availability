@@ -2727,10 +2727,10 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-08-24",
+      "scan_cursor_date": "2022-10-13",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-08-23"
+      "verified_through": "2022-10-12"
     },
     "TIO012302": {
       "earliest_effect_date": "2024-10-11T07:37:59Z",
@@ -2745,10 +2745,10 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-07-05",
+      "scan_cursor_date": "2022-08-24",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-07-04"
+      "verified_through": "2022-08-23"
     },
     "TIO01K005": {
       "earliest_effect_date": "2021-03-10T20:14:50Z",
@@ -3319,6 +3319,78 @@
     },
     "VME/TIO020811": {
       "earliest_effect_date": "2021-01-19T08:11:10Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO020911": {
+      "earliest_effect_date": "2021-01-19T08:11:10Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO020981": {
+      "earliest_effect_date": "2021-01-19T08:11:10Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO021111": {
+      "earliest_effect_date": "2021-01-19T08:11:10Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO021112": {
+      "earliest_effect_date": "2021-01-19T08:11:10Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO021151": {
+      "earliest_effect_date": "2021-01-19T08:11:13Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO021212": {
+      "earliest_effect_date": "2021-01-19T08:11:10Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO021251": {
+      "earliest_effect_date": "2021-01-19T08:11:13Z",
+      "earliest_observed_date": "2021-01-19",
+      "last_error": null,
+      "scan_cursor_date": null,
+      "status": "complete",
+      "verified_from": "2021-01-01",
+      "verified_through": "2021-01-19"
+    },
+    "VME/TIO021311": {
+      "earliest_effect_date": "2021-01-19T08:11:13Z",
       "earliest_observed_date": "2021-01-19",
       "last_error": null,
       "scan_cursor_date": null,
