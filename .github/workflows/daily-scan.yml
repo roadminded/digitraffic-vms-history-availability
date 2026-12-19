@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -48,5 +50,20 @@ jobs:
           fi
 
           git commit -m "Update VMS history scan state"
-          git pull --rebase
-          git push
+
+          commit="$(git rev-parse HEAD)"
+
+          if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+            echo "Pushed scan state update."
+            exit 0
+          fi
+
+          git fetch origin "${GITHUB_REF_NAME}"
+          if git merge-base --is-ancestor \
+            "${commit}" "origin/${GITHUB_REF_NAME}"; then
+            echo "Commit is already present on the remote branch."
+            exit 0
+          fi
+
+          echo "Push failed and commit is not on the remote branch."
+          exit 1

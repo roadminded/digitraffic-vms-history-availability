@@ -61,24 +61,51 @@ def extract_device_ids(data: dict) -> list[str]:
             "Digitraffic /signs response is missing "
             "a valid features list."
         )
-    
+
+    if not features:
+        raise ValueError(
+            "Digitraffic /signs response contains no devices."
+        )
+
     device_ids = []
 
-    for feature in features:
+    for index, feature in enumerate(features):
         if not isinstance(feature, dict):
-            continue
+            raise ValueError(
+                "Digitraffic /signs response contains a malformed "
+                f"feature at index {index}."
+            )
 
         properties = feature.get("properties")
 
         if not isinstance(properties, dict):
-            continue
+            raise ValueError(
+                "Digitraffic /signs response feature "
+                f"at index {index} is missing valid properties."
+            )
 
         device_id = properties.get("id")
 
-        if isinstance(device_id, str) and device_id:
-            device_ids.append(device_id)
+        if (
+            not isinstance(device_id, str)
+            or not device_id
+            or device_id != device_id.strip()
+        ):
+            raise ValueError(
+                "Digitraffic /signs response feature "
+                f"at index {index} has an invalid device ID."
+            )
 
-    return sorted(set(device_ids))
+        device_ids.append(device_id)
+
+    unique_device_ids = sorted(set(device_ids))
+
+    if not unique_device_ids:
+        raise ValueError(
+            "Digitraffic /signs response contains no valid device IDs."
+        )
+
+    return unique_device_ids
 
 
 def validate_device_state(
@@ -307,8 +334,10 @@ def select_device_ids(
 def print_device_summary(
     device_ids: list[str],
     devices_state: dict,
+    title: str = "Nationwide device summary:",
+    nationwide: bool = True,
 ) -> None:
-    """Print scan status counts for a selected device set."""
+    """Print scan status counts for a device set."""
 
     status_counts = {
         "complete": 0,
@@ -331,9 +360,9 @@ def print_device_summary(
             status_counts[status] += 1
 
     print()
-    print("Selected device summary:")
+    print(title)
     print(f"Devices: {len(device_ids)}")
-    print(f"Complete: {status_counts['complete']}")
+    print(f"Completed: {status_counts['complete']}")
     print(f"In progress: {status_counts['in_progress']}")
     print(f"Pending: {status_counts['pending']}")
     print(f"Error: {status_counts['error']}")
@@ -342,8 +371,12 @@ def print_device_summary(
         f"{status_counts['no_observations']}"
     )
 
-    completed = status_counts["complete"]
     total = len(device_ids)
+
+    completed = status_counts["complete"]
+
+    if nationwide:
+        completed += status_counts["no_observations"]
 
     progress = (
         completed / total * 100
@@ -351,10 +384,21 @@ def print_device_summary(
         else 0
     )
 
+    progress_label = (
+        "terminal"
+        if nationwide
+        else "complete"
+    )
+
     print(
-        f"Progress: {completed} / {total} complete "
+        f"Progress: {completed} / {total} {progress_label} "
         f"({progress:.1f}%)"
     )
+
+    if nationwide and completed == total:
+        print(
+            "All published devices have reached terminal status."
+        )
 
 
 def main() -> None:
@@ -419,9 +463,10 @@ def main() -> None:
     print(f"Processing {len(device_ids)} VMS device IDs.")
 
     remaining_requests = MAX_HISTORY_REQUESTS_PER_RUN
+    read_only = args.limit == 0
 
     # Advance the persistent baseline scan for each device within the request budget.
-    devices_state = state.setdefault("devices", {})
+    devices_state = state["devices"]
 
     try:
         for device_id in device_ids:
@@ -459,6 +504,10 @@ def main() -> None:
                 device_state=device_state,
                 max_days=max_days,
                 request_delay=args.request_delay,
+                delay_before_first_request=(
+                    remaining_requests
+                    < MAX_HISTORY_REQUESTS_PER_RUN
+                ),
             )
 
             requests_used = scan_result["requests_used"]
@@ -478,7 +527,8 @@ def main() -> None:
         print("Scan interrupted by user.")
 
     finally:
-        save_state(state)
+        if not read_only:
+            save_state(state)
 
     print()
     print(
@@ -490,7 +540,14 @@ def main() -> None:
         print_device_summary(
             device_ids=device_ids,
             devices_state=devices_state,
+            title="Selected device summary:",
+            nationwide=False,
         )
+
+    print_device_summary(
+        device_ids=available_device_ids,
+        devices_state=devices_state,
+    )
 
 
 if __name__ == "__main__":

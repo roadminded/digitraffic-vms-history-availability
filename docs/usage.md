@@ -32,8 +32,10 @@ KRM010305
 KRM011552
 ```
 
-When scanning devices from a file, the script also prints a summary of device
-statuses and overall completion progress.
+After scanning devices from a file, the script prints the selected-device
+summary followed by nationwide status counts and completion progress for the
+currently published device inventory. These reports use aggregate nationwide
+counts and do not identify separate priority or tunnel-specific groups.
 
 ## Scan incomplete devices
 
@@ -46,13 +48,20 @@ python scripts/scan_history_availability.py --limit 10
 Completed devices are skipped automatically.
 See [Scan state and resuming](#scan-state-and-resuming) for details.
 
+Use `--limit 0` for a read-only nationwide progress report. This fetches the
+currently published device IDs but makes no history requests and does not
+modify `data/state.json`.
+
 ## Request limits and delays
 
 Each scan run is limited to 500 history API requests, with a maximum of
 50 days per device.
 
-The `--request-delay` option controls the delay between history API requests
-in seconds (default: 0.2 seconds).
+The scan's upper date boundary is the current UTC date.
+
+The `--request-delay` option controls the delay between consecutive history
+API requests, including requests made for different devices, in seconds
+(default: 0.2 seconds).
 
 For example, to use a slower request rate:
 
@@ -109,6 +118,10 @@ from their stored cursors.
 Devices with `complete` or `no_observations` status are skipped in normal `--limit`
 scans. When using `--device-file`, all specified devices are included, but completed
 devices require no additional history requests.
+
+Every scan prints nationwide counts for completed, in-progress, pending, error,
+and no-observation devices. Completion is based on all currently published
+device IDs having either a `complete` or `no_observations` terminal status.
 
 GitHub Actions also commits updated scan state to the repository. Before running
 local scans, pull the latest changes:

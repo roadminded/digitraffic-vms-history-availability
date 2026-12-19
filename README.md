@@ -29,7 +29,7 @@ The project currently supports:
 - persistent scan state in data/state.json
 - scheduled twice-daily scanning with GitHub Actions
 - configurable delay between history API requests
-- scan status summaries and completion progress for selected device sets
+- selected-device and aggregate nationwide scan status summaries
 
 The current implementation is intentionally small and focused on practical
 history availability checks.
@@ -89,10 +89,9 @@ and do not represent commitments.
 - [x] Add persistent scan state
 - [x] Add selected-device scanning from a file
 - [x] Add scheduled background scanning
-- [x] Add scan summary output for the selected device set (`--device-file`),
-      including counts for completed, in-progress, error, and no-observation
-      devices
-- [ ] Add automated tests
+- [x] Add nationwide scan summary output, including counts for completed,
+      in-progress, pending, error, and no-observation devices
+- [x] Add automated tests
 - [ ] Add selected-device rescanning ("reset") from an earlier lower bound
       using a device list file
 - [ ] Generate `data/latest.json` and `data/latest.csv` as result summaries

@@ -4,7 +4,7 @@ Scan Digitraffic VMS history for a single device over a date range.
 The module provides functions to fetch historical data for a specific
 VMS device and summarize the observations found within the requested period.
 """
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 import time
 
 import requests
@@ -15,6 +15,12 @@ API_URL = "https://tie.digitraffic.fi/api/variable-sign/v1/signs/history"
 
 # Delay between API requests to reduce the risk of rate limiting.
 REQUEST_DELAY_SECONDS = 0.2
+
+
+def current_utc_date() -> date:
+    """Return today's date at the UTC boundary."""
+
+    return datetime.now(timezone.utc).date()
 
 
 def fetch_history(device_id: str, effective_date: str) -> list[dict]:
@@ -165,6 +171,7 @@ def advance_device_baseline(
     device_state: dict[str, object],
     max_days: int,
     request_delay: float = REQUEST_DELAY_SECONDS,
+    delay_before_first_request: bool = False,
 ) -> dict[str, object]:
     """Advance one device baseline scan by up to max_days."""
 
@@ -179,9 +186,9 @@ def advance_device_baseline(
         }
 
     cursor = date.fromisoformat(cursor_text)
-    today = date.today()
+    today = current_utc_date()
 
-    for _ in range(max_days):
+    for request_index in range(max_days):
         if cursor > today:
             device_state["status"] = "no_observations"
             device_state["scan_cursor_date"] = None
@@ -190,6 +197,9 @@ def advance_device_baseline(
                 "state": device_state,
                 "requests_used": requests_used,
             }
+
+        if request_index > 0 or delay_before_first_request:
+            time.sleep(request_delay)
 
         result = check_device_date(
             device_id=device_id,
@@ -226,8 +236,6 @@ def advance_device_baseline(
         device_state["status"] = "in_progress"
         device_state["scan_cursor_date"] = cursor.isoformat()
 
-        time.sleep(request_delay)
-
     return {
         "state": device_state,
         "requests_used": requests_used,
@@ -249,8 +257,13 @@ def scan_device_history(
     earliest_effect_date = None
     latest_effect_date = None
 
-    for current_date in iter_dates(start_date, end_date):
+    for request_index, current_date in enumerate(
+        iter_dates(start_date, end_date)
+    ):
         date_text = current_date.isoformat()
+
+        if request_index > 0:
+            time.sleep(REQUEST_DELAY_SECONDS)
 
         observations = fetch_history(
             device_id=device_id,
@@ -262,7 +275,6 @@ def scan_device_history(
         if not observations:
             if verbose:
                 print(f"{date_text}: 0")
-            time.sleep(REQUEST_DELAY_SECONDS)
             continue
 
         days_with_observations += 1
@@ -292,8 +304,6 @@ def scan_device_history(
 
         if verbose:
             print(f"{date_text}: {len(observations)}")
-
-        time.sleep(REQUEST_DELAY_SECONDS)
 
     earliest_observed_date = (
         earliest_effect_date[:10]
