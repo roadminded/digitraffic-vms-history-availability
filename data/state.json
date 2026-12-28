@@ -3915,19 +3915,19 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2024-12-21",
+      "scan_cursor_date": "2025-02-09",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-12-20"
+      "verified_through": "2025-02-08"
     },
     "VME/TIO1281602": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2024-12-21",
+      "scan_cursor_date": "2025-02-09",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-12-20"
+      "verified_through": "2025-02-08"
     },
     "VME/VLK014011": {
       "earliest_effect_date": "2021-01-19T08:10:30Z",
@@ -4047,49 +4047,49 @@
       "verified_through": "2021-01-04"
     },
     "VME012311": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2024-10-11T07:37:59Z",
+      "earliest_observed_date": "2024-10-11",
       "last_error": null,
-      "scan_cursor_date": "2024-09-12",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-09-11"
+      "verified_through": "2024-10-11"
     },
     "VME012312": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2024-10-11T07:38:00Z",
+      "earliest_observed_date": "2024-10-11",
       "last_error": null,
-      "scan_cursor_date": "2024-09-12",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-09-11"
+      "verified_through": "2024-10-11"
     },
     "VME012521": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2024-10-11T07:38:00Z",
+      "earliest_observed_date": "2024-10-11",
       "last_error": null,
-      "scan_cursor_date": "2024-09-12",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-09-11"
+      "verified_through": "2024-10-11"
     },
     "VME012651": {
-      "earliest_effect_date": null,
-      "earliest_observed_date": null,
+      "earliest_effect_date": "2024-10-11T07:38:02Z",
+      "earliest_observed_date": "2024-10-11",
       "last_error": null,
-      "scan_cursor_date": "2024-09-12",
-      "status": "in_progress",
+      "scan_cursor_date": null,
+      "status": "complete",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-09-11"
+      "verified_through": "2024-10-11"
     },
     "VME012652": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2024-07-24",
+      "scan_cursor_date": "2024-09-12",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-07-23"
+      "verified_through": "2024-09-11"
     },
     "VME015511": {
       "earliest_effect_date": "2021-01-19T08:10:31Z",
@@ -4392,28 +4392,28 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-12-02",
+      "scan_cursor_date": "2023-01-21",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-12-01"
+      "verified_through": "2023-01-20"
     },
     "VME040313": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-10-13",
+      "scan_cursor_date": "2022-12-02",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-10-12"
+      "verified_through": "2022-12-01"
     },
     "VME040315": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-10-13",
+      "scan_cursor_date": "2022-12-02",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-10-12"
+      "verified_through": "2022-12-01"
     }
   },
   "scan_lower_bound": "2021-01-01",
