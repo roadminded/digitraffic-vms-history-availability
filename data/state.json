@@ -3915,19 +3915,19 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2026-05-05",
+      "scan_cursor_date": "2026-06-24",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2026-05-04"
+      "verified_through": "2026-06-23"
     },
     "VME/TIO1281602": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2026-05-05",
+      "scan_cursor_date": "2026-06-24",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2026-05-04"
+      "verified_through": "2026-06-23"
     },
     "VME/VLK014011": {
       "earliest_effect_date": "2021-01-19T08:10:30Z",
@@ -4392,28 +4392,28 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2024-04-15",
+      "scan_cursor_date": "2024-06-04",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-04-14"
+      "verified_through": "2024-06-03"
     },
     "VME040313": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2024-02-25",
+      "scan_cursor_date": "2024-04-15",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-02-24"
+      "verified_through": "2024-04-14"
     },
     "VME040315": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2024-02-25",
+      "scan_cursor_date": "2024-04-15",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2024-02-24"
+      "verified_through": "2024-04-14"
     },
     "VME041202": {
       "earliest_effect_date": "2021-01-19T08:08:17Z",
@@ -4455,46 +4455,46 @@
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-02-05",
+      "scan_cursor_date": "2022-03-27",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-02-04"
+      "verified_through": "2022-03-26"
     },
     "VME08051208": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-02-05",
+      "scan_cursor_date": "2022-03-27",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-02-04"
+      "verified_through": "2022-03-26"
     },
     "VME08051212": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-02-05",
+      "scan_cursor_date": "2022-03-27",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-02-04"
+      "verified_through": "2022-03-26"
     },
     "VME08053206": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-02-05",
+      "scan_cursor_date": "2022-03-27",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-02-04"
+      "verified_through": "2022-03-26"
     },
     "VME08053210": {
       "earliest_effect_date": null,
       "earliest_observed_date": null,
       "last_error": null,
-      "scan_cursor_date": "2022-02-05",
+      "scan_cursor_date": "2022-03-27",
       "status": "in_progress",
       "verified_from": "2021-01-01",
-      "verified_through": "2022-02-04"
+      "verified_through": "2022-03-26"
     }
   },
   "scan_lower_bound": "2021-01-01",
